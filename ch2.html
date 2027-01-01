@@ -46,9 +46,25 @@ td.c{background:#201c17;font-weight:700;color:#f0d08a}
 .opts{margin:6px 8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:16px;color:#e3d9c6}
 @media(max-width:620px){.opts{grid-template-columns:1fr}}
 .key table td,.key table th{text-align:center;white-space:nowrap;font-size:15px}
+.tw{overflow-x:auto;margin:10px 0 16px}
+.tw table{margin:0}
 .small{font-size:15px;color:var(--dim)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
 @media(max-width:620px){.cards{grid-template-columns:1fr}}
+@media(max-width:620px){
+ .wrap{padding:0 14px 60px}
+ body{font-size:17px}
+ .top .in{padding:8px 12px;gap:6px;justify-content:center}
+ .brand{order:-1;width:100%;text-align:center;margin:0 0 2px;font-size:13px}
+ .top a.pill{padding:5px 11px;font-size:13px}
+ .hero{padding:20px 0 14px}
+ .hero h1{font-size:24px}
+ .hero p{font-size:15px}
+ h2{font-size:19px;padding:8px 12px}
+ table{font-size:14px}
+ th,td{padding:6px 7px}
+ .key table td,.key table th{font-size:13px}
+}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:.15s}
 .card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .card .num{color:var(--gold);font-family:'Noto Kufi Arabic','Segoe UI',sans-serif;font-size:13px}
@@ -468,23 +484,23 @@ td.c{background:#201c17;font-weight:700;color:#f0d08a}
 <h2 id="key">٢٣. مفتاح الإجابة</h2>
 <div class="key">
 <h3>اختيار من متعدد</h3>
-<table>
+<div class="tw"><table>
 <tr><th>س</th><th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th><th>٦</th><th>٧</th><th>٨</th></tr>
 <tr><td>الإجابة</td><td>ب</td><td>أ</td><td>ج</td><td>د</td><td>ب</td><td>ج</td><td>أ</td><td>د</td></tr>
-</table>
-<table>
+</table></div>
+<div class="tw"><table>
 <tr><th>س</th><th>٩</th><th>١٠</th><th>١١</th><th>١٢</th><th>١٣</th><th>١٤</th><th>١٥</th></tr>
 <tr><td>الإجابة</td><td>ج</td><td>ب</td><td>أ</td><td>د</td><td>ب</td><td>ج</td><td>د</td></tr>
-</table>
+</table></div>
 <h3>صح أو خطأ</h3>
-<table>
+<div class="tw"><table>
 <tr><th>س</th><th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th><th>٦</th><th>٧</th><th>٨</th></tr>
 <tr><td>الإجابة</td><td>صح</td><td>خطأ</td><td>صح</td><td>خطأ</td><td>خطأ</td><td>صح</td><td>صح</td><td>صح</td></tr>
-</table>
-<table>
+</table></div>
+<div class="tw"><table>
 <tr><th>س</th><th>٩</th><th>١٠</th><th>١١</th><th>١٢</th><th>١٣</th><th>١٤</th><th>١٥</th></tr>
 <tr><td>الإجابة</td><td>صح</td><td>خطأ</td><td>صح</td><td>صح</td><td>خطأ</td><td>خطأ</td><td>صح</td></tr>
-</table>
+</table></div>
 <p class="small">ليه خطأ: س٢: الكتاب بيقول إنه لا يصلح في دراسة الأطفال الصغار أو الحيوانات أو الصم أو البكم أو الأجانب. س٤: المنهج التاريخي لا يقوم على الملاحظة المباشرة ولا التجربة، ومصدره الأساسي الآثار والسجلات. س٥: ده النقد الخارجي، والداخلي بيتناول مصداقية الحقائق ودرجة الثقة. س١٠: المنهج الإكلينيكي يفسر المظهر السلوكي في ضوء شخصية الفرد ككل، لا بمعزل عن المظاهر الأخرى. س١٣: المجموعة الضابطة الثابتة لا تجرى عليها القياسات القبلية. س١٤: التوزيع العشوائي لا يعني التكافؤ التام، لكن الفروق تكون راجعة لعامل الصدفة وحده.</p>
 </div>
 

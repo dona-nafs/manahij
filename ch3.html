@@ -46,9 +46,25 @@ td.c{background:#201c17;font-weight:700;color:#f0d08a}
 .opts{margin:6px 8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:16px;color:#e3d9c6}
 @media(max-width:620px){.opts{grid-template-columns:1fr}}
 .key table td,.key table th{text-align:center;white-space:nowrap;font-size:15px}
+.tw{overflow-x:auto;margin:10px 0 16px}
+.tw table{margin:0}
 .small{font-size:15px;color:var(--dim)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
 @media(max-width:620px){.cards{grid-template-columns:1fr}}
+@media(max-width:620px){
+ .wrap{padding:0 14px 60px}
+ body{font-size:17px}
+ .top .in{padding:8px 12px;gap:6px;justify-content:center}
+ .brand{order:-1;width:100%;text-align:center;margin:0 0 2px;font-size:13px}
+ .top a.pill{padding:5px 11px;font-size:13px}
+ .hero{padding:20px 0 14px}
+ .hero h1{font-size:24px}
+ .hero p{font-size:15px}
+ h2{font-size:19px;padding:8px 12px}
+ table{font-size:14px}
+ th,td{padding:6px 7px}
+ .key table td,.key table th{font-size:13px}
+}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:.15s}
 .card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .card .num{color:var(--gold);font-family:'Noto Kufi Arabic','Segoe UI',sans-serif;font-size:13px}
@@ -117,7 +133,7 @@ td.c{background:#201c17;font-weight:700;color:#f0d08a}
 </ul>
 
 <h2 id="ch3-4">٤. مصادر مشكلة البحث</h2>
-<table>
+<div class="tw"><table>
   <tr><th style="width:32%">المصدر</th><th>إزاي بيساعد الباحث</th></tr>
   <tr><td class="c">وظيفة ومهنة الباحث وخبرته الشخصية</td><td>كل ما كانت خبرة الباحث كبيرة، كان أفضل للتعرف على المشكلات.</td></tr>
   <tr><td class="c">برامج الدراسات العليا</td><td>الدراسات العليا المتميزة بتزوّد الدارسين بالمعلومات والمهارات العلمية في مجال التخصص.</td></tr>
@@ -126,7 +142,7 @@ td.c{background:#201c17;font-weight:700;color:#f0d08a}
   <tr><td class="c">الدوريات والنشرات والكتب والرسائل العلمية</td><td>مصادر مهمة وحيوية للحصول على مشكلة البحث مع الإحاطة بها والتعرف على خصائصها.</td></tr>
   <tr><td class="c">الاحتكاك بالعلماء وذوي الخبرة وحضور المؤتمرات العلمية</td><td>المؤتمرات بتجمع شخصيات علمية مرموقة من الداخل والخارج، وبتزوّد الباحثين بالموضوعات الحيوية اللي قد تكون مشكلات بحث.</td></tr>
   <tr><td class="c">حضور مناقشات الرسائل العلمية</td><td>مصدر مهم للموضوعات والأفكار العلمية اللي بيطرحها الأساتذة في المناقشات.</td></tr>
-</table>
+</table></div>
 
 <h2 id="ch3-5">٥. ثالثًا: عناصر اختيار وتحديد المشكلة</h2>
 <p>العثور على مشكلة للبحث مش أمر صعب، فالحياة الاجتماعية والعلمية والاقتصادية مليانة بالمشكلات والموضوعات الجديرة بالبحث. الصعوبة الحقيقية إنه يختار <span class="term">المشكلة اللي تصلح للدراسة</span> وفي الوقت نفسه <span class="term">تتناسب مع خبرته وتخصصه</span>.</p>
@@ -379,24 +395,24 @@ td.c{background:#201c17;font-weight:700;color:#f0d08a}
 <div id="key" class="key">
 <h2 id="ch3-15">١٥. مفتاح الإجابة</h2>
 <h3>اختيار من متعدد</h3>
-<table>
+<div class="tw"><table>
 <tr><th>س</th><th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th><th>٦</th><th>٧</th><th>٨</th></tr>
 <tr><td>الإجابة</td><td>أ</td><td>ب</td><td>ج</td><td>د</td><td>أ</td><td>ج</td><td>ج</td><td>ج</td></tr>
-</table>
-<table>
+</table></div>
+<div class="tw"><table>
 <tr><th>س</th><th>٩</th><th>١٠</th><th>١١</th><th>١٢</th><th>١٣</th><th>١٤</th><th>١٥</th></tr>
 <tr><td>الإجابة</td><td>د</td><td>ج</td><td>ب</td><td>د</td><td>ب</td><td>د</td><td>أ</td></tr>
-</table>
+</table></div>
 
 <h3>صح أو خطأ</h3>
-<table>
+<div class="tw"><table>
 <tr><th>س</th><th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th><th>٦</th><th>٧</th><th>٨</th></tr>
 <tr><td>الإجابة</td><td>خطأ</td><td>صح</td><td>صح</td><td>خطأ</td><td>خطأ</td><td>صح</td><td>صح</td><td>خطأ</td></tr>
-</table>
-<table>
+</table></div>
+<div class="tw"><table>
 <tr><th>س</th><th>٩</th><th>١٠</th><th>١١</th><th>١٢</th><th>١٣</th><th>١٤</th><th>١٥</th></tr>
 <tr><td>الإجابة</td><td>صح</td><td>خطأ</td><td>صح</td><td>صح</td><td>خطأ</td><td>خطأ</td><td>صح</td></tr>
-</table>
+</table></div>
 
 <p class="small"><b>ليه الإجابات دي؟</b> س١: الكتاب بيقول الخطوات متسلسلة ومترابطة ومتداخلة. س٣: الإغراق في التفصيل مرفوض، والمطلوب تقديم الأهم على المهم. س٥: طباعة البحث مالهاش علاقة بمصادر المشكلة. س٨: الصعوبة في اختيار مشكلة تصلح للدراسة وتناسب الخبرة والتخصص. س١٠ وس١١: السؤال أدق وبيظهر المتغيرات، وجوابه هو الفرض. س١٢: المتغيرات الثلاثة الاتجاهات والجنس والمنهج. س١٥: الدوريات بتنشر آخر ما وصلت إليه المعرفة. صح/خطأ: س١ خطأ لأن الخطوات متداخلة، س٤ خطأ لأن خبرة الباحث أول مصادر المشكلة، س٥ خطأ لأن الشرط أن تستحوذ اهتمامه، س٨ خطأ لأن السؤال أدق، س١٠ خطأ لأن المشكلة لازم تكون قابلة للاختبار، س١٣ خطأ لأن المطلوب عدة فروض، س١٤ خطأ لأن الكتابة على ظهر البطاقة ممنوعة.</p>
 </div>

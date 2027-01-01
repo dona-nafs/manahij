@@ -46,9 +46,25 @@ td.c{background:#201c17;font-weight:700;color:#f0d08a}
 .opts{margin:6px 8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:16px;color:#e3d9c6}
 @media(max-width:620px){.opts{grid-template-columns:1fr}}
 .key table td,.key table th{text-align:center;white-space:nowrap;font-size:15px}
+.tw{overflow-x:auto;margin:10px 0 16px}
+.tw table{margin:0}
 .small{font-size:15px;color:var(--dim)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
 @media(max-width:620px){.cards{grid-template-columns:1fr}}
+@media(max-width:620px){
+ .wrap{padding:0 14px 60px}
+ body{font-size:17px}
+ .top .in{padding:8px 12px;gap:6px;justify-content:center}
+ .brand{order:-1;width:100%;text-align:center;margin:0 0 2px;font-size:13px}
+ .top a.pill{padding:5px 11px;font-size:13px}
+ .hero{padding:20px 0 14px}
+ .hero h1{font-size:24px}
+ .hero p{font-size:15px}
+ h2{font-size:19px;padding:8px 12px}
+ table{font-size:14px}
+ th,td{padding:6px 7px}
+ .key table td,.key table th{font-size:13px}
+}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:.15s}
 .card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .card .num{color:var(--gold);font-family:'Noto Kufi Arabic','Segoe UI',sans-serif;font-size:13px}
@@ -180,7 +196,7 @@ td.c{background:#201c17;font-weight:700;color:#f0d08a}
   <li><span class="term">ب- بحوث نوعية (Qualitative Research):</span> أسلوب بحثي يهدف لفهم الظواهر الإنسانية من خلال دراستها كما هي على الطبيعة، حيث بيجمع الباحث البيانات أو الكلمات أو الصور ويحللها بطريقة استقرائية مع التركيز على المعاني.</li>
 </ul>
 <p>والكتاب بيعقد جدول مقارنة بين البحث الكمي والبحث النوعي، وده ملخصه:</p>
-<table>
+<div class="tw"><table>
   <tr><th>أوجه المقارنة</th><th>البحث الكمي</th><th>البحث النوعي</th></tr>
   <tr><td class="c">مشكلة البحث</td><td>تفسيرية ووصفية</td><td>لها دور ثانوي في تعليل اختيار المشكلة</td></tr>
   <tr><td class="c">الدراسات السابقة</td><td>لها دور أساسي في تعليل اختيار المشكلة وتحديد الحاجة إليها</td><td>موجودة لكن دورها أقل في تعليل الاختيار</td></tr>
@@ -189,7 +205,7 @@ td.c{background:#201c17;font-weight:700;color:#f0d08a}
   <tr><td class="c">دور الباحث</td><td>كثيرًا ما يكون الباحث بعيدًا عن المستجيبين</td><td>يتطلب أن يكون الباحث قريبًا من المستجيبين</td></tr>
   <tr><td class="c">تحليل البيانات</td><td>تحليل إحصائي للبيانات لوصف العلاقات السببية أو الارتباطية أو المقارنة بين المجموعات</td><td>وصف وتحليل لغوي للمحتوى مع التركيز على المعنى</td></tr>
   <tr><td class="c">التقرير النهائي وتقويم النتائج</td><td>يتبع أصول ومعايير محددة، وموضوعي وغير متحيز</td><td>مرن ومتطور، كما أنه ذاتي</td></tr>
-</table>
+</table></div>
 <p class="small">ملاحظة: خانة «الدراسات السابقة» عند البحث النوعي مطبوعة في الكتاب بالتكرار (نفس كلام العينات)، فكتبناها بالمعنى الأقرب.</p>
 
 <h3>هـ) بحوث تاريخية <span class="en">(Historical Research)</span></h3>
@@ -294,15 +310,15 @@ td.c{background:#201c17;font-weight:700;color:#f0d08a}
 <h2 id="key">١٠. مفتاح الإجابة</h2>
 <div class="key">
 <h3>اختيار من متعدد</h3>
-<table>
+<div class="tw"><table>
 <tr><th>س</th><th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th><th>٦</th><th>٧</th><th>٨</th><th>٩</th><th>١٠</th><th>١١</th><th>١٢</th><th>١٣</th><th>١٤</th><th>١٥</th></tr>
 <tr><td>الإجابة</td><td>ب</td><td>د</td><td>أ</td><td>ج</td><td>د</td><td>أ</td><td>ج</td><td>ب</td><td>د</td><td>أ</td><td>ب</td><td>ج</td><td>أ</td><td>د</td><td>ج</td></tr>
-</table>
+</table></div>
 <h3>صح أو خطأ</h3>
-<table>
+<div class="tw"><table>
 <tr><th>س</th><th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th><th>٦</th><th>٧</th><th>٨</th><th>٩</th><th>١٠</th><th>١١</th><th>١٢</th><th>١٣</th><th>١٤</th><th>١٥</th></tr>
 <tr><td>الإجابة</td><td>صح</td><td>صح</td><td>خطأ</td><td>صح</td><td>خطأ</td><td>صح</td><td>خطأ</td><td>صح</td><td>صح</td><td>صح</td><td>صح</td><td>خطأ</td><td>صح</td><td>خطأ</td><td>خطأ</td></tr>
-</table>
+</table></div>
 <p class="small">ليه خطأ: س٣: الموضوعية عكس كده، بيذكر كل الآراء. س٥: القياس قايم على معلومات وخبرات الباحث. س٧: الأهمية مرتبطة بالاطمئنان والمناخ اللائق. س١٢: ده وصف البحوث التطبيقية. س١٤: العينات الاحتمالية للبحث الكمي. س١٥: الكتاب بيقول يصعب بل قد يستحيل على الاستقصاءات إثبات العلاقات السببية.</p>
 </div>
 
