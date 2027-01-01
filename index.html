@@ -1,97 +1,23 @@
-<!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مناهج البحث العلمي — Dona</title>
+<meta name="theme-color" content="#17110b">
+<title>Dona — مناهج البحث العلمي</title>
+<meta name="description" content="موقع مذاكرة تفاعلي لمادة مناهج البحث العلمي: دروس، مصطلحات، مفكرون، مقارنات، بنك أسئلة وامتحان تجريبي.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317110b'/%3E%3Cpath d='M16 5l3.2 7.8L27 16l-7.8 3.2L16 27l-3.2-7.8L5 16l7.8-3.2z' fill='%23d7b276'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#12100e;--card:#1b1815;--card2:#221e1a;--gold:#d9b45b;--gold2:#b8933f;--txt:#efe7d7;--dim:#b7ab97;--line:#3a332a;}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:'Noto Naskh Arabic','Segoe UI',Tahoma,serif;font-size:18px;line-height:1.95;direction:rtl}
-a{color:var(--gold);text-decoration:none}
-.wrap{max-width:900px;margin:0 auto;padding:0 18px 70px}
-.top{position:sticky;top:0;z-index:50;background:rgba(18,16,14,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.top .in{max-width:900px;margin:0 auto;padding:10px 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.brand{font-family:'Noto Kufi Arabic','Segoe UI',sans-serif;color:var(--gold);font-weight:700;font-size:15px;margin-left:auto}
-.top a.pill{padding:6px 13px;border:1px solid var(--line);border-radius:999px;color:var(--txt);font-size:14px;background:#191612}
-.top a.pill:hover{border-color:var(--gold);color:var(--gold)}
-.top a.pill.on{background:var(--gold);color:#171310;border-color:var(--gold);font-weight:700}
-.hero{padding:34px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
-.hero .kicker{color:var(--gold);font-family:'Noto Kufi Arabic','Segoe UI',sans-serif;font-size:13px;letter-spacing:.5px}
-.hero h1{font-family:'Noto Kufi Arabic','Segoe UI',sans-serif;font-size:31px;line-height:1.5;margin:8px 0 10px;color:#fff}
-.hero p{color:var(--dim);margin:0;font-size:16px}
-.idx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 26px}
-.idx b{display:block;color:var(--gold);font-family:'Noto Kufi Arabic','Segoe UI',sans-serif;font-size:14px;margin-bottom:8px}
-.idx a{display:inline-block;margin:3px 0 3px 14px;font-size:15px;color:var(--txt);border-bottom:1px dotted #6b5f49}
-.idx a:hover{color:var(--gold)}
-h2{font-family:'Noto Kufi Arabic','Segoe UI',sans-serif;font-size:21px;color:#fff;background:linear-gradient(90deg,#241f19,#1b1815);border-right:4px solid var(--gold);border-radius:10px;padding:9px 14px;margin:34px 0 10px;scroll-margin-top:80px}
-h3{font-family:'Noto Kufi Arabic','Segoe UI',sans-serif;font-size:17px;color:var(--gold);margin:20px 0 6px}
-p{margin:6px 0 10px}
-ul{margin:6px 22px 12px 0;padding:0}
-li{margin:5px 0}
-.term{color:#f0d08a;font-weight:700}
-.en{color:var(--dim);font-size:15px;font-family:'Segoe UI',Tahoma,sans-serif}
-.box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0 16px}
-.box.tip{background:#26201a;border-color:#5b4a2c}
-.box b{color:var(--gold)}
-table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:16px;background:var(--card)}
-th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:right}
-th{background:#2a241d;color:var(--gold);font-family:'Noto Kufi Arabic','Segoe UI',sans-serif;font-size:14px}
-td.c{background:#201c17;font-weight:700;color:#f0d08a}
-.q,.tf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px}
-.q .n,.tf .n{color:var(--gold);font-weight:700}
-.opts{margin:6px 8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:16px;color:#e3d9c6}
-@media(max-width:620px){.opts{grid-template-columns:1fr}}
-.key table td,.key table th{text-align:center;white-space:nowrap;font-size:15px}
-.tw{overflow-x:auto;margin:10px 0 16px}
-.tw table{margin:0}
-.small{font-size:15px;color:var(--dim)}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
-@media(max-width:620px){.cards{grid-template-columns:1fr}}
-@media(max-width:620px){
- .wrap{padding:0 14px 60px}
- body{font-size:17px}
- .top .in{padding:8px 12px;gap:6px;justify-content:center}
- .brand{order:-1;width:100%;text-align:center;margin:0 0 2px;font-size:13px}
- .top a.pill{padding:5px 11px;font-size:13px}
- .hero{padding:20px 0 14px}
- .hero h1{font-size:24px}
- .hero p{font-size:15px}
- h2{font-size:19px;padding:8px 12px}
- table{font-size:14px}
- th,td{padding:6px 7px}
- .key table td,.key table th{font-size:13px}
-}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:.15s}
-.card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.card .num{color:var(--gold);font-family:'Noto Kufi Arabic','Segoe UI',sans-serif;font-size:13px}
-.card h3{margin:6px 0 6px;color:#fff;font-size:19px}
-.card p{color:var(--dim);font-size:15px;margin:0}
-.foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:#8d8272;font-size:14px;text-align:center}
-.dona{color:var(--gold);font-family:'Noto Kufi Arabic','Segoe UI',sans-serif}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
+<link rel="stylesheet" href="read.css">
 </head>
 <body>
-<div class="top"><div class="in">
-<a class="pill" href="index.html">الرئيسية</a>
-<a class="pill" href="ch1.html">الأول</a>
-<a class="pill" href="ch2.html">الثاني</a>
-<a class="pill" href="ch3.html">الثالث</a>
-<a class="pill" href="ch4.html">الرابع</a>
-<span class="brand">مناهج البحث — <span class="dona">Dona</span></span>
-</div></div>
-<div class="wrap">
-<div class="hero">
-<div class="kicker">مادة مناهج البحث العلمي — الكتاب كامل</div>
-<h1>مناهج البحث العلمي</h1>
-<p>الأربع فصول: ملخص مشروح بالعناوين زي الكتاب، ورا كل فصل ١٥ اختيار من متعدد و١٥ صح/خطأ ومفتاح الإجابة.</p>
-</div>
-<div class="cards"><a class="card" href="ch1.html"><div class="num">الفصل الأول — صفحات الكتاب ٩–٢٣</div><h3>البحث العلمي: تعريفه، عناصره، أهميته، خصائصه، تصنيفاته</h3><p>9 عنوان — ملخص مشروح + أسئلة ومفتاح الإجابة</p></a><a class="card" href="ch2.html"><div class="num">الفصل الثاني — صفحات الكتاب ٢٧–٦٣</div><h3>مناهج البحث: الاستبطان، الإسقاطي، الموضوعي، التاريخي، الوصفي، دراسة الحالة، الإكلينيكي، التجريبي</h3><p>22 عنوان — ملخص مشروح + أسئلة ومفتاح الإجابة</p></a><a class="card" href="ch3.html"><div class="num">الفصل الثالث — صفحات الكتاب ٦٤–٧٨</div><h3>إعداد البحث العلمي</h3><p>15 عنوان — ملخص مشروح + أسئلة ومفتاح الإجابة</p></a><a class="card" href="ch4.html"><div class="num">الفصل الرابع — صفحات الكتاب ٨٠–٩٠</div><h3>خطة البحث والشكل النهائي للرسالة</h3><p>11 عنوان — ملخص مشروح + أسئلة ومفتاح الإجابة</p></a></div>
-<div class="box tip" style="margin-top:22px"><b>إزاي تذاكري من هنا؟</b> افتحي الفصل، وفوق فيه فهرس سريع تنقلك لأي عنوان. اقري الملخص بالترتيب، وبعدها جربي الأسئلة في آخر الصفحة، ومفتاح الإجابة في آخرها عشان تصححي لنفسك.</div>
-<div class="foot">مادة مناهج البحث العلمي — مكتوب لـ <span class="dona">Dona</span></div>
-</div>
+<header class="dona-top"><span class="dona-dot"></span><span class="dona-mark">Dona</span></header>
+<div id="root"><main class="file-card"><p class="file-p">جارٍ التحميل…</p></main></div>
+<noscript><div style="padding:24px;color:#f4e9d4;font-family:sans-serif">الموقع محتاج JavaScript.</div></noscript>
+<script src="site.js"></script>
 </body>
 </html>

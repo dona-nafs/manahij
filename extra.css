@@ -1,0 +1,28 @@
+/* narrow-screen fit: keep every chapter pill and nav link fully readable */
+@media (max-width: 560px) {
+  .psy-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .psy-switch-pill { padding: 0 8px; font-size: 12.5px; }
+}
+@media (max-width: 400px) {
+  .psy-nav { column-gap: 2px; padding: 6px 6px; }
+  .psy-navlink { font-size: 11px; padding: 0 1px; }
+  .psy-switch-pill { font-size: 11.5px; padding: 0 4px; min-height: 36px; }
+}
+
+/* lesson page (each lesson opens on its own page) */
+.psy-lp-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.psy-lp-back{display:inline-flex;align-items:center;min-height:36px;font-size:13px;color:var(--psy-gold);text-decoration:none}
+.psy-lp-back:before{content:"›";display:inline-block;margin-inline-end:6px;transform:scaleX(-1)}
+.psy-lp-count{font-size:12px;color:var(--psy-mute)}
+.psy-lp{max-width:70ch;margin:0 auto;padding:18px 16px 6px;border:1px solid var(--psy-line);border-radius:18px;background:linear-gradient(170deg,#d7b27612,#0000)}
+.psy-lp-title{margin:0 0 12px;font-family:var(--psy-serif);font-weight:700;font-size:24px;line-height:1.5;color:var(--psy-ink)}
+.psy-lp-body .file-p{margin:0 0 12px;font-size:15.5px;line-height:2.05}
+.psy-lp-body .file-p:last-child{margin-bottom:0}
+.psy-lp-body bdi{white-space:normal;overflow-wrap:break-word}
+.psy-lp-actions{max-width:70ch;margin:16px auto 0}
+.psy-lp-card .psy-lp-open{display:block;margin-top:8px;font-size:12px;color:var(--psy-gold)}
+@media (max-width:560px){
+  .psy-lp{padding:14px 12px 4px;border-radius:16px}
+  .psy-lp-title{font-size:20.5px}
+  .psy-lp-body .file-p{font-size:16px;line-height:2.05}
+}
