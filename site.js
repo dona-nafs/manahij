@@ -269,11 +269,20 @@
   /* one lesson = a few parts, each about a screenful, with arrows between them */
   var PART_TARGET = 300;
 
+  function partTarget() {
+    var w = window.innerWidth || 390;
+    if (w >= 1100) return 900;
+    if (w >= 820) return 620;
+    if (w >= 620) return 460;
+    return PART_TARGET;
+  }
+
   function lessonParts(body) {
+    var target = partTarget();
     var lines = String(body || '').split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
     var parts = [], cur = [], len = 0;
     lines.forEach(function (line) {
-      if (len && len + line.length > PART_TARGET) {
+      if (len && len + line.length > target) {
         parts.push(cur.join('\n')); cur = []; len = 0;
       }
       cur.push(line); len += line.length;
