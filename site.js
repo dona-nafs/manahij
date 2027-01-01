@@ -266,22 +266,60 @@
         '<div class="psy-navgrid">' + cards + '</div>');
   }
 
-  function pageLesson(ch, i, n) {
+  /* one lesson = a few parts, each about a screenful, with arrows between them */
+  var PART_TARGET = 300;
+
+  function lessonParts(body) {
+    var lines = String(body || '').split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var parts = [], cur = [], len = 0;
+    lines.forEach(function (line) {
+      if (len && len + line.length > PART_TARGET) {
+        parts.push(cur.join('\n')); cur = []; len = 0;
+      }
+      cur.push(line); len += line.length;
+    });
+    if (cur.length) parts.push(cur.join('\n'));
+    return parts.length ? parts : [''];
+  }
+
+  function pageLesson(ch, i, n, p) {
     var idx = parseInt(n, 10);
     if (!(idx >= 1 && idx <= ch.lessons.length)) idx = 1;
     var l = ch.lessons[idx - 1];
-    var prev = idx > 1
-      ? '<a class="psy-btn psy-btn-quiet" href="#/c' + (i + 1) + '/lesson/' + (idx - 1) + '">الدرس السابق</a>'
-      : '<a class="psy-btn psy-btn-quiet" href="#/c' + (i + 1) + '/lessons">كل الدروس</a>';
-    var next = idx < ch.lessons.length
-      ? '<a class="psy-btn" href="#/c' + (i + 1) + '/lesson/' + (idx + 1) + '">الدرس اللي بعده</a>'
-      : '<a class="psy-btn" href="#/c' + (i + 1) + '/bank">جرّب الأسئلة</a>';
-    return '<div class="psy-lp-nav">' +
-        '<a class="psy-lp-back" href="#/c' + (i + 1) + '/lessons">كل دروس ' + esc(ch.chapter) + '</a>' +
-        '<span class="psy-lp-count">درس ' + idx + ' من ' + ch.lessons.length + '</span></div>' +
+    var parts = lessonParts(l.body);
+    var part = parseInt(p, 10);
+    if (!(part >= 1 && part <= parts.length)) part = 1;
+    var base = '#/c' + (i + 1) + '/lesson/' + idx;
+    var many = parts.length > 1;
+
+    var head = '<div class="psy-lp-nav">' +
+      '<a class="psy-lp-back" href="#/c' + (i + 1) + '/lessons">كل دروس ' + esc(ch.chapter) + '</a>' +
+      '<span class="psy-lp-count">درس ' + idx + ' من ' + ch.lessons.length +
+      (many ? ' · جزء ' + part + ' من ' + parts.length : '') + '</span></div>';
+
+    var arrows = '';
+    if (many) {
+      var back = part > 1
+        ? '<a class="psy-arrow" href="' + base + '/' + (part - 1) + '" aria-label="الجزء السابق" rel="prev">→</a>'
+        : '<span class="psy-arrow is-off" aria-hidden="true">→</span>';
+      var next = part < parts.length
+        ? '<a class="psy-arrow" href="' + base + '/' + (part + 1) + '" aria-label="الجزء اللي بعده" rel="next">←</a>'
+        : '<span class="psy-arrow is-off" aria-hidden="true">←</span>';
+      arrows = '<div class="psy-pager">' + back +
+        '<span class="psy-pager-count">جزء ' + part + ' من ' + parts.length + '</span>' + next + '</div>';
+    }
+
+    var after = part < parts.length
+      ? ''
+      : '<div class="psy-row psy-row-split psy-lp-actions">' +
+          (idx < ch.lessons.length
+            ? '<a class="psy-btn" href="#/c' + (i + 1) + '/lesson/' + (idx + 1) + '">الدرس اللي بعده</a>'
+            : '<a class="psy-btn" href="#/c' + (i + 1) + '/bank">جرّب الأسئلة</a>') +
+          '<a class="psy-btn psy-btn-quiet" href="#/c' + (i + 1) + '/lessons">كل الدروس</a></div>';
+
+    return head +
       '<article class="psy-lp"><h1 class="psy-lp-title">' + inline(l.title) + '</h1>' +
-      '<div class="psy-lp-body">' + paras(l.body) + '</div></article>' +
-      '<div class="psy-row psy-row-split psy-lp-actions">' + prev + next + '</div>';
+      '<div class="psy-lp-body">' + paras(parts[part - 1]) + '</div>' + arrows + '</article>' + after;
   }
 
   function pageTerms(ch, i) {
@@ -312,8 +350,11 @@
         '</article>';
     }).join('');
     if (!ch.thinkers.length) return group('المفكرون', 'كروت المفكرين', '<p class="psy-empty">مفيش كروت مفكرين في الفصل ده.</p>');
+    var intro = ch.thinkers.length <= 2
+      ? 'الكتاب في الفصل ده مش بيذكر أسماء كتير، فالكارت اللي تحت هو اللي اتسمّى فعلًا.'
+      : 'كل مفكر أو مرجع في الفصل، بتعريف مختصر والنقط اللي بيسأل عليها.';
     return group('المفكرون', 'كروت المفكرين',
-        '<p class="file-p">كل مفكر أو مرجع في الفصل، بتعريف مختصر والنقط اللي بيسأل عليها.</p>') +
+        '<p class="file-p">' + intro + '</p>') +
       group(ch.thinkers.length + ' كارت', 'المفكرون واحد واحد', '<div class="psy-cards">' + cards + '</div>');
   }
 
@@ -329,9 +370,9 @@
       }).join('') + '</tr>';
     var tbody = rows.map(function (r) {
       var cells = (r.values || []).map(function (v, n) {
-        return '<td><span class="file-cell-label">' + inline(r.label || (headCols[n] || '')) + '</span><bdi>' + inline(v) + '</bdi></td>';
+        return '<td><span class="file-cell-label">' + inline(headCols[n] || r.label || '') + '</span><bdi>' + inline(v) + '</bdi></td>';
       }).join('');
-      return '<tr><th>' + inline(r.label) + '</th>' + cells + '</tr>';
+      return '<tr><td class="psy-cmp-rowlabel">' + inline(r.label) + '</td><th>' + inline(r.label) + '</th>' + cells + '</tr>';
     }).join('');
     var count = headCols.length + 1;
     return '<div class="file-table-scroll"><table class="file-table is-options is-stacking" style="--file-table-columns:' + count + '">' +
@@ -572,9 +613,10 @@
     if (seg[0] && /^c\d+$/.test(seg[0])) chIndex = Math.max(0, parseInt(seg[0].slice(1), 10) - 1);
     var page = seg[1] || 'home';
     var param = seg[2] || '';
+    var part = seg[3] || '';
     if (page === 'lessons' && param) page = 'lesson';
     if (NAV.map(function (n) { return n.key; }).indexOf(page) < 0 && page !== 'lesson') page = 'home';
-    return { ch: chIndex, page: page, param: param };
+    return { ch: chIndex, page: page, param: param, part: part };
   }
 
   function render() {
@@ -589,7 +631,7 @@
     var body;
     switch (r.page) {
       case 'lessons': body = pageLessonIndex(ch, i); break;
-      case 'lesson': body = pageLesson(ch, i, r.param); break;
+      case 'lesson': body = pageLesson(ch, i, r.param, r.part); break;
       case 'terms': body = pageTerms(ch, i); break;
       case 'thinkers': body = pageThinkers(ch, i); break;
       case 'compare': body = pageCompare(ch, i); break;
